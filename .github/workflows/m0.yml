@@ -28,6 +28,7 @@ jobs:
           node-version: 22
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @leetly/desktop-dashboard build
       - run: pnpm --filter m0-probe build
       - run: node probes/m0/extension/probe.test.cjs
       - run: node probes/m0/extension/worker.test.cjs
@@ -58,4 +59,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: apps/backend/gradlew -p apps/backend test
+      - run: apps/backend/gradlew -p apps/backend test bootJar
+      - run: python3 src/test/probe/packaged_probe_test.py
+        working-directory: apps/backend

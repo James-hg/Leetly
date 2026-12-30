@@ -19,7 +19,7 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 - [ ] Check Spaces and shortcut conflicts.
 - [x] Measure local hint latency, memory and quality on original prompts. Defer heavier review model until needed.
 - [x] Exercise the Gradle wrapper, Java 21, pnpm workspace, TypeScript build and SQLite migration/reopen test. Define CI checks.
-- [ ] Run remote CI and verify Boot packaging and dashboard dependency pins. Local checks passed from a clean Git archive.
+- [x] Run remote CI, verify Java 21 jar packaging and test a pinned Next.js production build in Chrome.
 
 ## M1 · Practice foundation (requires M0)
 

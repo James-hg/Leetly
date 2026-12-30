@@ -29,3 +29,11 @@ The browser should use same-origin requests to the Next.js server. Only trusted 
 ## Next round
 
 Finish the live evidence and the browser pairing prototype before opening M1. Coordinate one owner-driven practice session with a long editor, a run and any naturally occurring outcomes. Verify focus transitions and Spaces. Test browser pairing against the packaged service with negative cases, then review the retention policy. The first M1 slice can then connect Today to a manual elapsed-time session with pause and restart.
+
+## Integration evidence
+
+The Java 21 jar passed the packaged probe test for missing and incorrect tokens, an Origin header, denied paths and methods, a valid local request, and SQLite persistence across restart. [Backend PR](https://github.com/James-hg/Leetly/pull/16)
+
+The Next.js 16.5.3 production build served synthetic text on IPv4 loopback. Chrome displayed the expected heading and sample session. The test server was stopped afterward. [Dashboard PR](https://github.com/James-hg/Leetly/pull/15)
+
+The two probes run independently. A browser session connected to private practice data still requires a reviewed pairing mechanism.
