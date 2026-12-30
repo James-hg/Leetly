@@ -6,14 +6,17 @@ The handoff §§1–15 governs acceptance. Each unchecked item requires implemen
 
 [Long-term roadmap](docs/roadmap.md) · [Design proposal](docs/design.md) · [Sprint 1 tickets](docs/sprint-01.md)
 
-Sprint 1 is approved and underway. The two developers reported passing offline fixtures for rendered editor diagnostics and panel geometry. Their local changes await review. The lead will track GitHub issue and PR links here after approval.
+Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 and #3. [Baseline](https://github.com/James-hg/Leetly/issues/1) · [PWA probe](https://github.com/James-hg/Leetly/issues/2) · [Native panel](https://github.com/James-hg/Leetly/issues/3) · [Live integration](https://github.com/James-hg/Leetly/issues/4). See the M0 log for both live attempts and outstanding checks.
 
 - [x] Inspect repository, host, installed PWA bundle and toolchains. Preserve existing work and create local feature branch and agent guidance.
 - [x] Confirm Leetly naming and Git identity. Record browser dashboard decision and manual recovery plan.
 - [ ] Confirm production permission boundaries, pairing and retention.
-- [ ] Test scoped MV3 in installed PWA with consent. Check SPA navigation, focus, long editor completeness, test runs versus fresh failed and accepted submissions. Verify disconnect and manual path.
-- [ ] Prove validated native delivery to island. Reject malformed, oversized, wrong-origin and duplicate events. Document any missing link.
-- [ ] Verify native panel alignment, expansion, keyboard focus and no-notch placement on Mac. Check actual external display, Spaces and shortcut conflicts.
+- [x] Verify MV3 app mode, Next Question navigation, rendered line counts, stop and cleanup.
+- [ ] Verify focus loss, long editor completeness, fresh runs and submissions, disconnect and manual fallback.
+- [x] Verify a fixed native message reaches the island. Test malformed, oversized and wrong-origin messages.
+- [ ] Verify event replay handling when introducing session events.
+- [x] Verify compact and expanded geometry and foreground stability on the built-in display and two external monitors.
+- [ ] Check Spaces and shortcut conflicts.
 - [x] Measure local hint latency, memory and quality on original prompts. Defer heavier review model until needed.
 - [x] Exercise the Gradle wrapper, Java 21, pnpm workspace, TypeScript build and SQLite migration/reopen test. Define CI checks.
 - [ ] Run remote CI and verify Boot packaging and dashboard dependency pins. Local checks passed from a clean Git archive.
