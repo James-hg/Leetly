@@ -3,7 +3,7 @@ const fs = require("node:fs")
 const vm = require("node:vm")
 
 // Synthetic DOM only: this does not establish that LeetCode uses these selectors.
-async function fixture({ standalone = true, host = "ok" } = {}) {
+async function fixture({ mode = "standalone", host = "ok" } = {}) {
     const state = { path: "/problems/first/", focused: true, visible: true, result: "Accepted", lines: 2 }
     const badge = { style: {}, remove() { this.removed = true } }
     class HTMLElement {
@@ -25,7 +25,7 @@ async function fixture({ standalone = true, host = "ok" } = {}) {
             body: { append() {} }
         },
         location: { get pathname() { return state.path } },
-        matchMedia: () => ({ matches: standalone }),
+        matchMedia: query => ({ matches: query === `(display-mode: ${mode})` }),
         self: { chrome: { runtime: { sendMessage: message => {
             sends++
             assert.equal(message, "standalone")
@@ -57,12 +57,19 @@ async function main() {
     shown.badge.onclick()
     assert.equal(shown.stopped(), true)
     assert.equal(shown.badge.removed, true)
-    const browser = await fixture({ standalone: false })
-    assert.equal(browser.badge.textContent, undefined)
-    assert.equal(browser.sends(), 0)
+    for (const mode of ["browser", "fullscreen", "unknown"]) {
+        const browser = await fixture({ mode })
+        assert.equal(browser.badge.textContent, undefined)
+        assert.equal(browser.sends(), 0)
+    }
+    for (const mode of ["standalone", "minimal-ui", "window-controls-overlay"]) {
+        const app = await fixture({ mode })
+        assert.match(app.badge.textContent, new RegExp(`M0 · ${mode} ·`))
+        assert.equal(app.sends(), 1)
+    }
     const offline = await fixture({ host: "missing" })
     offline.refresh()
-    assert.match(offline.badge.textContent, /M0 · offline/)
+    assert.match(offline.badge.textContent, /M0 · standalone · offline/)
     console.log("Synthetic content probe fixtures passed")
 }
 main().catch(error => { console.error(error); process.exitCode = 1 })
