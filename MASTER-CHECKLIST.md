@@ -6,7 +6,7 @@ The handoff §§1–15 governs acceptance. Each unchecked item requires implemen
 
 [Long-term roadmap](docs/roadmap.md) · [Design proposal](docs/design.md) · [Sprint 1 tickets](docs/sprint-01.md)
 
-Sprint 1 is approved and underway. The two developers reported passing offline fixtures for rendered editor diagnostics and panel geometry. Their local changes await review. The lead will track GitHub issue and PR links here after approval.
+Sprint 1 is underway. [Baseline](https://github.com/James-hg/Leetly/issues/1) · [PWA probe](https://github.com/James-hg/Leetly/issues/2) · [Native panel](https://github.com/James-hg/Leetly/issues/3) · [Live integration](https://github.com/James-hg/Leetly/issues/4). See the M0 log for the browser attempt and outstanding hardware checks.
 
 - [x] Inspect repository, host, installed PWA bundle and toolchains. Preserve existing work and create local feature branch and agent guidance.
 - [x] Confirm Leetly naming and Git identity. Record browser dashboard decision and manual recovery plan.

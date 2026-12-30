@@ -29,8 +29,10 @@ jobs:
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter m0-probe build
+      - run: node probes/m0/extension/probe.test.cjs
       - run: python3 -m unittest discover -s probes/m0
       - run: swiftc probes/m0/island.swift -o "$RUNNER_TEMP/panel"
+      - run: '"$RUNNER_TEMP/panel" --self-test'
   migrations:
     runs-on: ubuntu-latest
     steps:
