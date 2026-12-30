@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"target":"ES2022","outDir":"build","noEmitOnError":true},"include":["*.ts"]}

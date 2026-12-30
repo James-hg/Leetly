@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Leetly M0 temporary probe",
+  "version": "0.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm/W3YzwMrEKb6vkKlWDFQDv3/PtHFkOOdC7cHXsR6ql/Go8fdSLoU00ZGOnTkyEK9DEj09XoGFO0xJwDPt7pZ7utXa4TDR1qqMxzhNQaeV0bsOL6rElmfEpFLIbvPWmGvveYf7vX+mO1iYqa+AMpwCWlrD+W836uSaiENoHB+m8zV1UDmtpA+VLLCnPqgwXmlbXHDG9WSel3+61VC8S/775tDNNeYQoFic9XjMblpOcjpZMI7KZekiyF5U0IY4ospb1NsMCvpzUHXHYQrmIkm73K7aVPuBzXEo62y0WXaNW3RpCi1LzDvDWmiuUEX30C1ZntxIXZvXCNyRhM3p61rQIDAQAB",
+  "permissions": ["nativeMessaging"],
+  "background": {"service_worker":"worker.js"},
+  "content_scripts": [{"matches":["https://leetcode.com/*"],"js":["content.js"]}]
+}

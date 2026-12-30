@@ -1,0 +1,58 @@
+name: M0 checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  probes:
+    runs-on: macos-latest
+    steps:
+      - name: Detect repository object format
+        shell: bash
+        run: |
+          if [[ ${#GITHUB_SHA} -eq 64 ]]; then
+            echo "SHA256_CHECKOUT=true" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/checkout@v4
+        if: ${{ env.SHA256_CHECKOUT != 'true' }}
+      - name: Check out SHA-256 repository
+        if: ${{ env.SHA256_CHECKOUT == 'true' }}
+        shell: bash
+        run: |
+          git init --object-format=sha256
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          git fetch --depth=1 origin "${GITHUB_REF}"
+          test "$(git rev-parse FETCH_HEAD)" = "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter m0-probe build
+      - run: python3 -m unittest discover -s probes/m0
+      - run: swiftc probes/m0/island.swift -o "$RUNNER_TEMP/panel"
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Detect repository object format
+        shell: bash
+        run: |
+          if [[ ${#GITHUB_SHA} -eq 64 ]]; then
+            echo "SHA256_CHECKOUT=true" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/checkout@v4
+        if: ${{ env.SHA256_CHECKOUT != 'true' }}
+      - name: Check out SHA-256 repository
+        if: ${{ env.SHA256_CHECKOUT == 'true' }}
+        shell: bash
+        run: |
+          git init --object-format=sha256
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          git fetch --depth=1 origin "${GITHUB_REF}"
+          test "$(git rev-parse FETCH_HEAD)" = "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: apps/backend/gradlew -p apps/backend test

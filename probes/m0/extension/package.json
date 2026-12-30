@@ -1,0 +1,1 @@
+{"private":true,"name":"m0-probe","scripts":{"build":"tsc -p . && cp manifest.json build/"},"devDependencies":{"typescript":"5.9.3"}}
