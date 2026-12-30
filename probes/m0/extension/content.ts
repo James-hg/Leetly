@@ -11,7 +11,7 @@ function sample() {
         ? label.innerText.trim() : ""
     return {
         route, lines, overflow, focused: document.hasFocus(),
-        signal: ["Accepted", "Wrong Answer", "Runtime Error", "Time Limit Exceeded"].includes(result)
+        candidate: ["Accepted", "Wrong Answer", "Runtime Error", "Time Limit Exceeded"].includes(result)
             ? result : "unknown"
     }
 }
@@ -26,7 +26,8 @@ if (matchMedia("(display-mode: standalone)").matches) {
     function refresh() {
         const s = sample()
         badge.textContent = ["M0", bridge, s.route ?? "home", s.focused ? "focused" : "away",
-            s.lines + " DOM lines", s.overflow ? "scrollable" : "", s.signal, "× stop"].join(" · ")
+            s.lines + " rendered lines", s.overflow ? "scrollable" : "",
+            "result label: " + s.candidate + " (unverified; may be stale)", "× stop"].join(" · ")
     }
     refresh()
     const timer = setInterval(refresh, 750)
