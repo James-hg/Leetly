@@ -12,7 +12,7 @@ The handoff §§1–15 governs acceptance. Each unchecked item requires implemen
 - [ ] Verify native panel alignment, expansion, keyboard focus and no-notch placement on Mac. Check actual external display, Spaces and shortcut conflicts.
 - [x] Measure local hint latency, memory and quality on original prompts. Defer heavier review model until needed.
 - [x] Exercise the Gradle wrapper, Java 21, pnpm workspace, TypeScript build and SQLite migration/reopen test. Define CI checks.
-- [ ] Verify CI on a clean checkout, Boot packaging and dashboard dependency pins.
+- [ ] Run remote CI and verify Boot packaging and dashboard dependency pins. Local checks passed from a clean Git archive.
 
 ## M1 · Practice foundation (requires M0)
 
