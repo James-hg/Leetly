@@ -19,7 +19,7 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 - [ ] Check Spaces and shortcut conflicts.
 - [x] Measure local hint latency, memory and quality on original prompts. Defer heavier review model until needed.
 - [x] Exercise the Gradle wrapper, Java 21, pnpm workspace, TypeScript build and SQLite migration/reopen test. Define CI checks.
-- [ ] Run remote CI and verify Boot packaging and dashboard dependency pins. Local checks passed from a clean Git archive.
+- [x] Run remote CI, verify Java 21 jar packaging and test a pinned Next.js production build in Chrome.
 
 ## M1 · Practice foundation (requires M0)
 
@@ -61,3 +61,11 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 
 - [ ] Validate original variations, visualization, reports and career modules for correctness and transfer.
 - [ ] Gate timed mocks, no-assistance assessments, voice and sync separately. Test consent, isolation, deletion and offline recovery.
+
+## Sprint 2 · M0 follow-up
+
+[Scope, evidence and remaining integration decisions](docs/sprint-02.md)
+
+- [x] Evaluate three synthetic Level 1 scenarios with cold and warm measurements. Quality needs further work.
+- [ ] Verify the combined packaged service and browser pairing, including replay and rejection paths.
+- [ ] Resolve capture retention and the remaining live checks before moving to M1.
