@@ -69,3 +69,11 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 - [x] Evaluate three synthetic Level 1 scenarios with cold and warm measurements. Quality needs further work.
 - [ ] Verify the combined packaged service and browser pairing, including replay and rejection paths.
 - [ ] Resolve capture retention and the remaining live checks before moving to M1.
+
+## Sprint 3 · M0 follow-up
+
+[Approved scope, retention options and repeatable live checks](docs/sprint-03.md) · [Retention proposal #17](https://github.com/James-hg/Leetly/issues/17) · [Pairing #18](https://github.com/James-hg/Leetly/issues/18)
+
+- [ ] Owner reviews capture retention choices and approves any consequential policy; record decisions in an ADR.
+- [ ] Lead repeats pending PWA and physical Mac checks under #2 and #3 and records actual observations and cleanup.
+- [ ] Verify pairing prototype and its negative cases, then review the combined M0 evidence before M1.
