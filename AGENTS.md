@@ -4,6 +4,8 @@ Read AlgoForge-Claude-Code-Handoff.md in full before implementation. It supersed
 
 ## Delivery
 
+- The lead proposes each sprint and its tickets for owner approval before work starts. Follow the [sprint workflow](docs/sprint-01.md) for two Terra developers, isolated worktrees, one PR per ticket, lead review, fixes, verified closure and a stop for the next approval. Check the approved scope before GitHub writes.
+
 - Work in milestone order (§13). Gate implementation on M0 evidence from the actual Chrome PWA and Mac. Keep disposable experiments under probes/. Update the checklist, setup docs and evidence after each slice. Distinguish fixtures, live tests, pending work and measured results.
 - Prefer small idiomatic functions and feature packages, direct dependency flow and concise comments about trade-offs. Explain major concepts to the owner. No unnecessary layers, empty scaffolding, invented metrics or concealed provenance.
 - Use feature branches, review diffs, verify configured identity and destination, make small logical commits and use PRs with scope, tests and limitations. Preserve existing work. No force pushes, routine AI trailers or branding. Obtain approval before changing remotes, visibility, publishing or incurring costs.

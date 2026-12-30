@@ -4,6 +4,10 @@ The handoff §§1–15 governs acceptance. Each unchecked item requires implemen
 
 ## M0 · Feasibility and setup
 
+[Long-term roadmap](docs/roadmap.md) · [Design proposal](docs/design.md) · [Sprint 1 tickets](docs/sprint-01.md)
+
+Sprint 1 is approved and underway. The two developers reported passing offline fixtures for rendered editor diagnostics and panel geometry. Their local changes await review. The lead will track GitHub issue and PR links here after approval.
+
 - [x] Inspect repository, host, installed PWA bundle and toolchains. Preserve existing work and create local feature branch and agent guidance.
 - [x] Confirm Leetly naming and Git identity. Record browser dashboard decision and manual recovery plan.
 - [ ] Confirm production permission boundaries, pairing and retention.
