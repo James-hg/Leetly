@@ -61,3 +61,11 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 
 - [ ] Validate original variations, visualization, reports and career modules for correctness and transfer.
 - [ ] Gate timed mocks, no-assistance assessments, voice and sync separately. Test consent, isolation, deletion and offline recovery.
+
+## Sprint 2 · M0 follow-up
+
+[Scope, evidence and remaining integration decisions](docs/sprint-02.md)
+
+- [x] Evaluate three synthetic Level 1 scenarios with cold and warm measurements. Quality needs further work.
+- [ ] Verify the combined packaged service and browser pairing, including replay and rejection paths.
+- [ ] Resolve capture retention and the remaining live checks before moving to M1.
