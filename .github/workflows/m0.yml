@@ -33,6 +33,7 @@ jobs:
       - run: node probes/m0/extension/probe.test.cjs
       - run: node probes/m0/extension/worker.test.cjs
       - run: python3 -m unittest discover -s probes/m0
+      - run: python3 -m unittest discover -s probes/m0/pairing
       - run: swiftc probes/m0/island.swift -o "$RUNNER_TEMP/panel"
       - run: '"$RUNNER_TEMP/panel" --self-test'
   migrations:
@@ -60,5 +61,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: apps/backend/gradlew -p apps/backend test bootJar
+      - run: python3 ../../probes/m0/pairing/packaged_test.py
+        working-directory: apps/backend
       - run: python3 src/test/probe/packaged_probe_test.py
         working-directory: apps/backend

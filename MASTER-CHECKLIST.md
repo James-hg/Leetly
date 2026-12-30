@@ -12,7 +12,7 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 - [x] Confirm Leetly naming and Git identity. Record browser dashboard decision and manual recovery plan.
 - [ ] Confirm production permission boundaries, pairing and retention.
 - [x] Verify MV3 app mode, Next Question navigation, rendered line counts, stop and cleanup.
-- [ ] Verify focus loss, long editor completeness, fresh runs and submissions, disconnect and manual fallback.
+- [ ] Verify focus loss on an open problem, long editor completeness, fresh runs and submissions, disconnect and manual fallback. Sprint 3 observed away-to-focused in the PWA.
 - [x] Verify a fixed native message reaches the island. Test malformed, oversized and wrong-origin messages.
 - [ ] Verify event replay handling when introducing session events.
 - [x] Verify compact and expanded geometry and foreground stability on the built-in display and two external monitors.
@@ -67,7 +67,7 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 [Scope, evidence and remaining integration decisions](docs/sprint-02.md)
 
 - [x] Evaluate three synthetic Level 1 scenarios with cold and warm measurements. Quality needs further work.
-- [ ] Verify the combined packaged service and browser pairing, including replay and rejection paths.
+- [x] Verify synthetic browser pairing with the packaged Java service, including replay and rejection paths.
 - [ ] Resolve capture retention and the remaining live checks before moving to M1.
 
 ## Sprint 3 · M0 follow-up
@@ -76,4 +76,5 @@ Sprint 1 integration reached the live PWA. Remaining checks are tracked in #2 an
 
 - [ ] Owner reviews capture retention choices and approves any consequential policy; record decisions in an ADR.
 - [ ] Lead repeats pending PWA and physical Mac checks under #2 and #3 and records actual observations and cleanup.
-- [ ] Verify pairing prototype and its negative cases, then review the combined M0 evidence before M1.
+- [x] Verify the pairing prototype and its negative cases. [Probe and results](probes/m0/pairing/README.md).
+- [ ] Review remaining M0 evidence and approve any manual fallback scope before M1.
